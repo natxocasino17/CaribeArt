@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caribe Ink · Administración</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23060606'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%23f2c14e' font-family='serif' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Bebas+Neue&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- pantalla de acceso -->
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginCard">
+      <div class="login-logo">Caribe <span>Ink</span></div>
+      <h1>ADMINISTRACIÓN</h1>
+      <input type="password" id="pinInput" inputmode="numeric" maxlength="8"
+             placeholder="····" aria-label="PIN de acceso" autocomplete="off" autofocus>
+      <button class="btn" type="submit" style="justify-self:center">ENTRAR</button>
+      <p class="login-hint"><a href="index.html">← Volver a la web pública</a></p>
+    </form>
+  </div>
+
+  <!-- aplicación -->
+  <div class="admin-app" id="adminApp">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Caribe <span>Ink</span></div>
+      <button class="side-btn active" data-tab="dashboard">◈ RESUMEN</button>
+      <button class="side-btn" data-tab="bookings">✦ RESERVAS <span class="badge" id="bookingsBadge" hidden>0</span></button>
+      <button class="side-btn" data-tab="gallery">▦ GALERÍA</button>
+      <button class="side-btn" data-tab="artists">✎ ARTISTAS</button>
+      <button class="side-btn" data-tab="reviews">★ RESEÑAS</button>
+      <button class="side-btn" data-tab="settings">⚙ AJUSTES</button>
+      <div class="sidebar-foot">
+        <a class="side-btn" href="index.html" target="_blank">↗ VER WEB</a>
+        <button class="side-btn" id="logoutBtn">⏻ SALIR</button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <!-- RESUMEN -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <h2 class="panel-title">RESUMEN</h2>
+        <p class="panel-sub">Vista general del estudio. Los cambios que hagas aquí se reflejan al instante en la web pública.</p>
+        <div class="metrics" id="metricsGrid"></div>
+        <h3 class="panel-title" style="font-size:1.5rem">ÚLTIMAS RESERVAS</h3>
+        <div class="data-list" id="recentBookings" style="margin-top:1rem"></div>
+      </section>
+
+      <!-- RESERVAS -->
+      <section class="tab-panel" id="tab-bookings">
+        <h2 class="panel-title">RESERVAS</h2>
+        <p class="panel-sub">Solicitudes recibidas desde el formulario de la web. Confirma, marca como hecha o descarta.</p>
+        <div class="data-list" id="bookingsList"></div>
+      </section>
+
+      <!-- GALERÍA -->
+      <section class="tab-panel" id="tab-gallery">
+        <h2 class="panel-title">GALERÍA</h2>
+        <p class="panel-sub">Piezas del portafolio público. Pega la URL de una foto (por ejemplo de tu Instagram) para sustituir el arte flash.</p>
+        <form class="editor" id="galleryEditor">
+          <h3 id="galleryEditorTitle">AÑADIR PIEZA</h3>
+          <div class="editor-grid">
+            <div class="field"><label>TÍTULO *</label><input name="title" required placeholder="Ej. Tucán del Caribe"></div>
+            <div class="field"><label>ESTILO</label><select name="style"></select></div>
+            <div class="field"><label>ARTE FLASH</label><select name="motif"></select></div>
+            <div class="field"><label>URL DE FOTO (OPCIONAL)</label><input name="img" type="url" placeholder="https://…"></div>
+          </div>
+          <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
+            <button class="btn" type="submit" id="gallerySubmit">AÑADIR</button>
+            <button class="btn btn-ghost" type="button" id="galleryCancel" hidden>CANCELAR</button>
+          </div>
+        </form>
+        <div class="data-list" id="galleryList"></div>
+      </section>
+
+      <!-- ARTISTAS -->
+      <section class="tab-panel" id="tab-artists">
+        <h2 class="panel-title">ARTISTAS</h2>
+        <p class="panel-sub">El equipo que aparece en la web pública.</p>
+        <form class="editor" id="artistEditor">
+          <h3 id="artistEditorTitle">AÑADIR ARTISTA</h3>
+          <div class="editor-grid">
+            <div class="field"><label>NOMBRE *</label><input name="name" required placeholder="Nombre"></div>
+            <div class="field"><label>ROL</label><input name="role" placeholder="Ej. Tatuador residente"></div>
+            <div class="field"><label>ESTILOS</label><input name="styles" placeholder="Ej. Fine line · Color"></div>
+            <div class="field"><label>INSTAGRAM (SIN @)</label><input name="ig" placeholder="caribeink.cr"></div>
+          </div>
+          <div class="field"><label>BIO</label><textarea name="bio" placeholder="Breve descripción…"></textarea></div>
+          <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
+            <button class="btn" type="submit" id="artistSubmit">AÑADIR</button>
+            <button class="btn btn-ghost" type="button" id="artistCancel" hidden>CANCELAR</button>
+          </div>
+        </form>
+        <div class="data-list" id="artistsList"></div>
+      </section>
+
+      <!-- RESEÑAS -->
+      <section class="tab-panel" id="tab-reviews">
+        <h2 class="panel-title">RESEÑAS</h2>
+        <p class="panel-sub">Testimonios que rotan en la web pública.</p>
+        <form class="editor" id="reviewEditor">
+          <h3 id="reviewEditorTitle">AÑADIR RESEÑA</h3>
+          <div class="editor-grid">
+            <div class="field"><label>NOMBRE *</label><input name="name" required placeholder="Nombre"></div>
+            <div class="field"><label>ORIGEN</label><input name="origin" placeholder="Ej. Alemania"></div>
+            <div class="field"><label>ESTRELLAS</label>
+              <select name="stars">
+                <option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>TEXTO *</label><textarea name="text" required placeholder="La reseña…"></textarea></div>
+          <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
+            <button class="btn" type="submit" id="reviewSubmit">AÑADIR</button>
+            <button class="btn btn-ghost" type="button" id="reviewCancel" hidden>CANCELAR</button>
+          </div>
+        </form>
+        <div class="data-list" id="reviewsList"></div>
+      </section>
+
+      <!-- AJUSTES -->
+      <section class="tab-panel" id="tab-settings">
+        <h2 class="panel-title">AJUSTES</h2>
+        <p class="panel-sub">Datos de contacto y configuración general del estudio.</p>
+        <form class="editor" id="settingsForm">
+          <h3>DATOS DEL ESTUDIO</h3>
+          <div class="editor-grid">
+            <div class="field"><label>TELÉFONO (VISIBLE)</label><input name="phone"></div>
+            <div class="field"><label>WHATSAPP (SOLO NÚMEROS, CON PREFIJO)</label><input name="whatsapp" placeholder="50688888888"></div>
+            <div class="field"><label>INSTAGRAM (SIN @)</label><input name="instagram"></div>
+            <div class="field"><label>EMAIL</label><input name="email" type="email"></div>
+            <div class="field"><label>HORARIO</label><input name="hours"></div>
+            <div class="field"><label>DIRECCIÓN</label><input name="address"></div>
+            <div class="field"><label>BÚSQUEDA EN GOOGLE MAPS</label><input name="mapQuery"></div>
+            <div class="field"><label>PIN DE ADMIN</label><input name="adminPin" maxlength="8"></div>
+          </div>
+          <button class="btn" type="submit">GUARDAR AJUSTES</button>
+        </form>
+
+        <form class="editor" id="dataTools">
+          <h3>COPIA DE SEGURIDAD</h3>
+          <p style="color:var(--muted); font-size:0.92rem">
+            Los datos viven en este navegador (localStorage). Exporta un respaldo en JSON o restáuralo en otro dispositivo.
+          </p>
+          <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
+            <button class="btn" type="button" id="exportBtn">EXPORTAR JSON</button>
+            <label class="btn btn-ghost" style="cursor:pointer">
+              IMPORTAR JSON <input type="file" id="importFile" accept="application/json" hidden>
+            </label>
+            <button class="btn btn-red" type="button" id="resetBtn">RESTAURAR DE FÁBRICA</button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

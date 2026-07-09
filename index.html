@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caribe Ink · Estudio de Tatuajes en Puerto Viejo, Costa Rica</title>
+  <meta name="description" content="Caribe Ink — estudio de tatuajes en Puerto Viejo de Talamanca, Costa Rica. Fine line, blackwork, color y lettering con alma caribeña. Reserva tu cita.">
+  <meta property="og:title" content="Caribe Ink · Tatuajes en Puerto Viejo">
+  <meta property="og:description" content="Arte caribeño sobre la piel. Estudio de tatuajes en el corazón de Puerto Viejo de Talamanca.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23060606'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%23d92332' font-family='serif' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Bebas+Neue&family=Jost:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-logo">Caribe Ink</div>
+  </div>
+
+  <!-- cursor personalizado -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- progreso de scroll -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- navegación -->
+  <nav class="nav" id="nav">
+    <a class="nav-logo" href="#inicio">Caribe <span>Ink</span></a>
+    <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#estudio">Estudio</a></li>
+      <li><a href="#estilos">Estilos</a></li>
+      <li><a href="#portafolio">Portafolio</a></li>
+      <li><a href="#artistas">Artistas</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+      <li><a class="nav-cta" href="#reserva">Reservar</a></li>
+    </ul>
+  </nav>
+
+  <!-- hero -->
+  <header class="hero" id="inicio">
+    <div class="hero-bg" data-parallax="0.25" aria-hidden="true"></div>
+
+    <svg class="hero-palm left" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+      <path d="M100 195 C104 150 105 120 100 88"/>
+      <path d="M100 88 C75 66 45 62 25 72 C50 68 78 76 100 88Z"/>
+      <path d="M100 88 C125 66 155 62 175 72 C150 68 122 76 100 88Z"/>
+      <path d="M100 88 C90 58 70 42 45 38 C72 48 90 66 100 88Z"/>
+      <path d="M100 88 C110 58 130 42 155 38 C128 48 110 66 100 88Z"/>
+      <path d="M100 88 C97 55 104 34 120 20 C104 40 100 64 100 88Z"/>
+    </svg>
+    <svg class="hero-palm right" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+      <path d="M100 195 C104 150 105 120 100 88"/>
+      <path d="M100 88 C75 66 45 62 25 72 C50 68 78 76 100 88Z"/>
+      <path d="M100 88 C125 66 155 62 175 72 C150 68 122 76 100 88Z"/>
+      <path d="M100 88 C90 58 70 42 45 38 C72 48 90 66 100 88Z"/>
+      <path d="M100 88 C110 58 130 42 155 38 C128 48 110 66 100 88Z"/>
+      <path d="M100 88 C97 55 104 34 120 20 C104 40 100 64 100 88Z"/>
+    </svg>
+
+    <div class="hero-inner">
+      <p class="hero-kicker">PUERTO VIEJO · TALAMANCA · COSTA RICA</p>
+      <h1 class="hero-title">
+        <span class="word"><span>Caribe</span></span>
+        <span class="word"><span>Ink</span></span>
+      </h1>
+      <p class="hero-sub">
+        Arte caribeño sobre la piel. <strong>Fine line, blackwork, color y lettering</strong>
+        en el corazón de la selva, a dos calles del mar. Pura vida, tinta para siempre.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#reserva">Reservar cita</a>
+        <a class="btn" href="#portafolio">Ver portafolio</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">SCROLL</div>
+  </header>
+
+  <!-- marquesina -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>PURA VIDA <i>✦</i> PUERTO VIEJO <i>✦</i> TATTOO <i>✦</i> FINE LINE <i>✦</i> BLACKWORK <i>✦</i> CARIBE SUR <i>✦</i> WALK-INS <i>✦</i> CUSTOM ART <i>✦</i></span>
+    </div>
+  </div>
+
+  <!-- estudio -->
+  <section class="section" id="estudio">
+    <div class="section-head reveal">
+      <p class="section-kicker">EL ESTUDIO</p>
+      <h2 class="section-title">TINTA CON ALMA <em>CARIBEÑA</em></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal-left reveal">
+        <p>
+          <strong>Caribe Ink</strong> nace entre la selva y el mar del Caribe Sur costarricense.
+          Somos un estudio privado en <span class="highlight">Puerto Viejo de Talamanca</span> donde cada tatuaje
+          se diseña desde cero: nada de catálogos, nada de plantillas repetidas.
+        </p>
+        <p>
+          Tucanes, ranas de ojos rojos, perezosos, palmeras, olas del Salsa Brava…
+          traducimos la vida de esta costa a <strong>líneas finas, blackwork sólido y color vibrante</strong>.
+          Si vienes de viaje, te llevas el mejor souvenir posible; si vives aquí, ya sabes lo que significa.
+        </p>
+        <p>
+          Higiene de nivel clínico, material 100% desechable y tintas veganas.
+          Atendemos con cita previa y recibimos walk-ins cuando la agenda respira.
+        </p>
+        <div class="about-stats">
+          <div class="stat"><b data-count="10">0</b><small>años de oficio</small></div>
+          <div class="stat"><b data-count="1500">0</b><small>tatuajes hechos</small></div>
+          <div class="stat"><b data-count="40">0</b><small>países en la piel</small></div>
+        </div>
+      </div>
+      <div class="about-visual reveal-right reveal" data-tilt>
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <svg viewBox="0 0 200 200" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M96 60 C70 60 56 82 60 106 C64 130 86 142 106 136 C122 131 130 118 128 102"/>
+          <path d="M96 60 C112 48 148 46 160 60 C168 70 162 84 148 86 L118 90"/>
+          <path d="M96 60 C100 74 108 84 118 90"/>
+          <circle cx="92" cy="74" r="5"/>
+          <path d="M100 136 C100 146 98 154 94 160 M110 134 C112 144 112 152 110 158"/>
+          <path d="M40 176 Q100 160 160 176" stroke="#d92332"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- estilos -->
+  <section class="section" id="estilos">
+    <div class="section-head reveal">
+      <p class="section-kicker">LO QUE HACEMOS</p>
+      <h2 class="section-title">ESTILOS &amp; <em>ESPECIALIDADES</em></h2>
+    </div>
+    <div class="styles-grid" id="stylesGrid">
+      <!-- generado por JS -->
+    </div>
+  </section>
+
+  <!-- portafolio -->
+  <section class="section" id="portafolio">
+    <div class="section-head reveal">
+      <p class="section-kicker">PORTAFOLIO</p>
+      <h2 class="section-title">FLASH &amp; <em>TRABAJOS</em></h2>
+    </div>
+    <div class="gallery-filters reveal" id="galleryFilters"></div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+    <button class="lightbox-close" id="lbClose" aria-label="Cerrar">✕</button>
+    <button class="lightbox-nav prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <button class="lightbox-nav next" id="lbNext" aria-label="Siguiente">›</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-art" id="lbArt"></div>
+      <div class="lightbox-title" id="lbTitle"></div>
+      <div class="lightbox-style" id="lbStyle"></div>
+    </div>
+  </div>
+
+  <!-- artistas -->
+  <section class="section" id="artistas">
+    <div class="section-head reveal">
+      <p class="section-kicker">LAS MANOS</p>
+      <h2 class="section-title">NUESTROS <em>ARTISTAS</em></h2>
+    </div>
+    <div class="artists-grid" id="artistsGrid"></div>
+  </section>
+
+  <!-- reseñas -->
+  <section class="reviews-band">
+    <div class="section">
+      <div class="section-head reveal" style="text-align:center">
+        <h2 class="section-title">LO QUE DICEN <em>DE NOSOTROS</em></h2>
+      </div>
+      <div class="reviews-slider reveal" id="reviewsSlider"></div>
+      <div class="reviews-dots" id="reviewsDots"></div>
+    </div>
+  </section>
+
+  <!-- proceso -->
+  <section class="section">
+    <div class="section-head reveal">
+      <p class="section-kicker">CÓMO FUNCIONA</p>
+      <h2 class="section-title">DEL BOCETO <em>A LA PIEL</em></h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal" style="--d:0s">
+        <h3>CUÉNTANOS TU IDEA</h3>
+        <p>Escríbenos con tu concepto, referencias, tamaño aproximado y zona del cuerpo. Todo empieza con una conversación.</p>
+      </div>
+      <div class="process-step reveal" style="--d:0.12s">
+        <h3>DISEÑO A MEDIDA</h3>
+        <p>Dibujamos una propuesta única para ti. La revisamos juntos y la ajustamos hasta que sea exactamente lo que quieres.</p>
+      </div>
+      <div class="process-step reveal" style="--d:0.24s">
+        <h3>SESIÓN EN EL ESTUDIO</h3>
+        <p>Material desechable, tintas veganas y buena música. Tú solo tienes que relajarte; del resto nos encargamos nosotros.</p>
+      </div>
+      <div class="process-step reveal" style="--d:0.36s">
+        <h3>CUIDADOS PURA VIDA</h3>
+        <p>Te entregamos una guía de cuidados pensada para el clima del Caribe y seguimos en contacto durante la cicatrización.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section-head reveal" style="text-align:center">
+      <p class="section-kicker" style="justify-content:center">DUDAS FRECUENTES</p>
+      <h2 class="section-title">ANTES DE <em>TATUARTE</em></h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+
+  <!-- reserva -->
+  <section class="section" id="reserva">
+    <div class="section-head reveal">
+      <p class="section-kicker">AGENDA</p>
+      <h2 class="section-title">RESERVA TU <em>CITA</em></h2>
+    </div>
+    <div class="booking-wrap">
+      <div class="booking-info reveal-left reveal">
+        <p>
+          Cuéntanos tu idea y te respondemos con propuesta de diseño, presupuesto y fechas disponibles.
+          También puedes escribirnos directamente por WhatsApp o Instagram.
+        </p>
+        <ul class="booking-lines">
+          <li><div><small>Horario</small><span id="infoHours"></span></div></li>
+          <li><div><small>WhatsApp</small><span id="infoPhone"></span></div></li>
+          <li><div><small>Instagram</small><span id="infoIg"></span></div></li>
+          <li><div><small>Email</small><span id="infoEmail"></span></div></li>
+        </ul>
+      </div>
+      <form class="booking-form reveal-right reveal" id="bookingForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="bName">NOMBRE *</label>
+            <input id="bName" name="name" type="text" required autocomplete="name" placeholder="Tu nombre">
+          </div>
+          <div class="field">
+            <label for="bContact">WHATSAPP / EMAIL *</label>
+            <input id="bContact" name="contact" type="text" required placeholder="+506… o tu@email.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="bStyle">ESTILO</label>
+            <select id="bStyle" name="style"></select>
+          </div>
+          <div class="field">
+            <label for="bDate">FECHA APROXIMADA</label>
+            <input id="bDate" name="date" type="date">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="bSize">TAMAÑO APROX.</label>
+            <input id="bSize" name="size" type="text" placeholder="Ej. 10 cm">
+          </div>
+          <div class="field">
+            <label for="bPlacement">ZONA DEL CUERPO</label>
+            <input id="bPlacement" name="placement" type="text" placeholder="Ej. antebrazo">
+          </div>
+        </div>
+        <div class="field">
+          <label for="bIdea">TU IDEA *</label>
+          <textarea id="bIdea" name="idea" required placeholder="Describe tu idea, referencias, significado…"></textarea>
+        </div>
+        <div class="form-success" id="formSuccess">
+          ✓ ¡Recibido! Te contactaremos muy pronto para confirmar tu cita. Pura vida 🤙
+        </div>
+        <button class="btn btn-red" type="submit">ENVIAR SOLICITUD</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ubicación -->
+  <section class="section" id="ubicacion">
+    <div class="section-head reveal">
+      <p class="section-kicker">DÓNDE ESTAMOS</p>
+      <h2 class="section-title">PUERTO VIEJO, <em>CARIBE SUR</em></h2>
+    </div>
+    <div class="location-grid">
+      <div class="location-card reveal-left reveal">
+        <h3>EL ESTUDIO</h3>
+        <p>
+          Estamos en la calle principal de Puerto Viejo de Talamanca, entre la selva y el mar.
+          Busca el rótulo del jaguar — no tiene pérdida.
+        </p>
+        <div class="loc-line"><span>DIRECCIÓN</span><span id="infoAddress"></span></div>
+        <div class="loc-line"><span>HORARIO</span><span id="infoHours2"></span></div>
+        <div class="loc-line"><span>CONTACTO</span><span id="infoPhone2"></span></div>
+        <a class="btn" id="mapsLink" href="#" target="_blank" rel="noopener">CÓMO LLEGAR</a>
+      </div>
+      <div class="map-frame reveal-right reveal">
+        <iframe id="mapIframe" title="Mapa de Puerto Viejo de Talamanca" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="final-cta">
+    <h2 class="reveal">TU PIEL, <span>NUESTRA TINTA</span></h2>
+    <p class="reveal" style="--d:0.15s">El mejor recuerdo del Caribe no se compra en una tienda de souvenirs. Se lleva puesto para siempre.</p>
+    <a class="btn btn-red reveal" style="--d:0.3s" href="#reserva">EMPEZAR MI TATUAJE</a>
+  </section>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Caribe <span>Ink</span></div>
+        <p id="footerTagline">Estudio de tatuajes en Puerto Viejo de Talamanca, Limón, Costa Rica. Fine line, blackwork, color y lettering con alma caribeña.</p>
+      </div>
+      <div>
+        <h4>MENÚ</h4>
+        <ul>
+          <li><a href="#estudio">Estudio</a></li>
+          <li><a href="#portafolio">Portafolio</a></li>
+          <li><a href="#artistas">Artistas</a></li>
+          <li><a href="#reserva">Reservar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>SÍGUENOS</h4>
+        <ul>
+          <li><a id="footerIg" href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a id="footerWa" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a id="footerMail" href="#">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Caribe Ink · Puerto Viejo de Talamanca</span>
+      <a href="admin.html">Acceso administración</a>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.2 28l6.3-2c1.7.9 3.6 1.4 5.5 1.4 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.7 1.2 1.2-3.6-.2-.4c-1-1.5-1.5-3.3-1.5-5.1 0-5.2 4.3-9.4 9.5-9.4s9.5 4.2 9.5 9.4-4.3 9.4-9.5 9.4zm5.2-7c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
