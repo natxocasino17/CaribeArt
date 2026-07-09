@@ -325,6 +325,82 @@
   });
 
   /* ============================================================
+     EQUIPO & MARCAS
+     ============================================================ */
+  let editingGearId = null;
+  const gearForm = $('#gearEditor');
+
+  function renderGear() {
+    $('#gearList').innerHTML = (db.gear || []).map(q => `
+      <div class="data-row" data-id="${q.id}">
+        <div class="row-main">
+          <b>${esc(q.brand)} — ${esc(q.name)}</b>
+          <div class="row-meta"><em>${esc(q.category)}</em> · ${esc(q.desc)}</div>
+        </div>
+        <div class="row-actions">
+          <button class="chip" data-act="editar">EDITAR</button>
+          <button class="chip danger" data-act="borrar">BORRAR</button>
+        </div>
+      </div>
+    `).join('') || `<div class="empty-note">Sin equipo registrado. Añade la primera marca arriba.</div>`;
+  }
+
+  gearForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = gearForm.elements;
+    if (!f.category.value.trim() || !f.brand.value.trim()) return;
+    const data = {
+      category: f.category.value.trim(),
+      brand: f.brand.value.trim(),
+      name: f.name.value.trim(),
+      desc: f.desc.value.trim()
+    };
+    if (editingGearId) {
+      Object.assign(db.gear.find(q => q.id === editingGearId), data);
+      toast('Equipo actualizado ✓');
+    } else {
+      db.gear.push({ id: ciUid('q'), ...data });
+      toast('Equipo añadido ✓');
+    }
+    save();
+    resetGearForm();
+    renderGear();
+  });
+
+  function resetGearForm() {
+    editingGearId = null;
+    gearForm.reset();
+    $('#gearEditorTitle').textContent = 'AÑADIR EQUIPO';
+    $('#gearSubmit').textContent = 'AÑADIR';
+    $('#gearCancel').hidden = true;
+  }
+  $('#gearCancel').addEventListener('click', resetGearForm);
+
+  $('#gearList').addEventListener('click', e => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const id = btn.closest('.data-row').dataset.id;
+    const q = db.gear.find(x => x.id === id);
+    if (btn.dataset.act === 'borrar') {
+      if (!confirm(`¿Borrar ${q.brand} — ${q.name}?`)) return;
+      db.gear = db.gear.filter(x => x.id !== id);
+      save();
+      renderGear();
+      toast('Equipo borrado');
+    }
+    if (btn.dataset.act === 'editar') {
+      editingGearId = id;
+      const f = gearForm.elements;
+      f.category.value = q.category; f.brand.value = q.brand;
+      f.name.value = q.name; f.desc.value = q.desc;
+      $('#gearEditorTitle').textContent = 'EDITAR EQUIPO';
+      $('#gearSubmit').textContent = 'GUARDAR';
+      $('#gearCancel').hidden = false;
+      gearForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  /* ============================================================
      RESEÑAS
      ============================================================ */
   let editingReviewId = null;
@@ -474,6 +550,7 @@
     renderBookings();
     renderGallery();
     renderArtists();
+    renderGear();
     renderReviews();
     fillSettings();
   }

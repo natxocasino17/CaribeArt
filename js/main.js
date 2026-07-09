@@ -227,6 +227,19 @@
     </article>
   `).join('');
 
+  /* ---------- equipo & marcas ---------- */
+  const gear = DB.gear || [];
+  $('#gearGrid').innerHTML = gear.map((q, i) => `
+    <article class="gear-card reveal" style="--d:${(i % 4) * 0.08}s">
+      <span class="gear-cat">${q.category}</span>
+      <div class="gear-brand">${q.brand}</div>
+      <div class="gear-name">${q.name}</div>
+      <p>${q.desc}</p>
+    </article>
+  `).join('');
+  $('#brandsStrip').innerHTML = [...new Set(gear.map(q => q.brand))]
+    .map(b => `<span>${b}</span>`).join('');
+
   /* ---------- reseñas: slider automático ---------- */
   const slider = $('#reviewsSlider');
   const dots = $('#reviewsDots');
@@ -298,7 +311,12 @@
   $('#footerWa').href = waUrl;
   $('#footerIg').href = igUrl;
   $('#footerMail').href = 'mailto:' + S.email;
-  $('#mapsLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(S.mapQuery);
+  const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(S.mapQuery);
+  $('#mapsLink').href = mapsUrl;
+  $('#socialIg').href = igUrl;
+  $('#socialWa').href = waUrl;
+  $('#socialMail').href = 'mailto:' + S.email;
+  $('#socialMap').href = mapsUrl;
   $('#mapIframe').src = 'https://www.google.com/maps?q=' + encodeURIComponent(S.mapQuery) + '&output=embed';
   $('#year').textContent = new Date().getFullYear();
 

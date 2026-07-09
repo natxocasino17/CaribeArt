@@ -39,7 +39,7 @@
       <li><a href="#estilos">Estilos</a></li>
       <li><a href="#portafolio">Portafolio</a></li>
       <li><a href="#artistas">Artistas</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#equipo">Equipo</a></li>
       <li><a href="#ubicacion">Ubicación</a></li>
       <li><a class="nav-cta" href="#reserva">Reservar</a></li>
     </ul>
@@ -47,7 +47,8 @@
 
   <!-- hero -->
   <header class="hero" id="inicio">
-    <div class="hero-bg" data-parallax="0.25" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-photo" data-parallax="0.22" aria-hidden="true"></div>
 
     <svg class="hero-palm left" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
       <path d="M100 195 C104 150 105 120 100 88"/>
@@ -123,14 +124,7 @@
       <div class="about-visual reveal-right reveal" data-tilt>
         <span class="corner tl"></span><span class="corner tr"></span>
         <span class="corner bl"></span><span class="corner br"></span>
-        <svg viewBox="0 0 200 200" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M96 60 C70 60 56 82 60 106 C64 130 86 142 106 136 C122 131 130 118 128 102"/>
-          <path d="M96 60 C112 48 148 46 160 60 C168 70 162 84 148 86 L118 90"/>
-          <path d="M96 60 C100 74 108 84 118 90"/>
-          <circle cx="92" cy="74" r="5"/>
-          <path d="M100 136 C100 146 98 154 94 160 M110 134 C112 144 112 152 110 158"/>
-          <path d="M40 176 Q100 160 160 176" stroke="#d92332"/>
-        </svg>
+        <img src="img/studio/fachada.jpg" alt="Fachada del estudio Caribe Ink en Puerto Viejo" loading="lazy">
       </div>
     </div>
   </section>
@@ -175,6 +169,39 @@
       <h2 class="section-title">NUESTROS <em>ARTISTAS</em></h2>
     </div>
     <div class="artists-grid" id="artistsGrid"></div>
+  </section>
+
+  <!-- banda social -->
+  <section class="social-band">
+    <div class="band-photo" aria-hidden="true"></div>
+    <h2 class="reveal">SÍGUENOS EN REDES</h2>
+    <p class="reveal" style="--d:0.12s">Trabajos recientes, flash disponible y agenda de guest artists, todos los días en nuestras redes.</p>
+    <div class="social-icons reveal" style="--d:0.24s">
+      <a id="socialIg" href="#" target="_blank" rel="noopener"><span>Instagram</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 2c-3.1 0-3.5 0-4.8.1-1.1.1-1.4.2-1.7.3-.4.2-.7.4-1 .7-.3.3-.5.6-.7 1-.1.3-.3.6-.3 1.7-.1 1.3-.1 1.6-.1 4.8s0 3.5.1 4.8c.1 1.1.2 1.4.3 1.7.2.4.4.7.7 1 .3.3.6.5 1 .7.3.1.6.3 1.7.3 1.3.1 1.6.1 4.8.1s3.5 0 4.8-.1c1.1-.1 1.4-.2 1.7-.3.4-.2.7-.4 1-.7.3-.3.5-.6.7-1 .1-.3.3-.6.3-1.7.1-1.3.1-1.6.1-4.8s0-3.5-.1-4.8c-.1-1.1-.2-1.4-.3-1.7-.2-.4-.4-.7-.7-1-.3-.3-.6-.5-1-.7-.3-.1-.6-.3-1.7-.3-1.3-.1-1.7-.1-4.8-.1zm0 3.4a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8zm0 7.2a2.9 2.9 0 1 0 0-5.7 2.9 2.9 0 0 0 0 5.7zm5.6-7.4a1 1 0 1 1-2.1 0 1 1 0 0 1 2.1 0z"/></svg>
+      </a>
+      <a id="socialWa" href="#" target="_blank" rel="noopener"><span>WhatsApp</span>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.2 28l6.3-2c1.7.9 3.6 1.4 5.5 1.4 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.7 1.2 1.2-3.6-.2-.4c-1-1.5-1.5-3.3-1.5-5.1 0-5.2 4.3-9.4 9.5-9.4s9.5 4.2 9.5 9.4-4.3 9.4-9.5 9.4zm5.2-7c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+      </a>
+      <a id="socialMail" href="#"><span>Email</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2v.5l-8 5-8-5V6h16zM4 18V8.8l7.5 4.7c.3.2.7.2 1 0L20 8.8V18H4z"/></svg>
+      </a>
+      <a id="socialMap" href="#" target="_blank" rel="noopener"><span>Cómo llegar</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- equipo & marcas -->
+  <section class="gear-band" id="equipo">
+    <div class="section">
+      <div class="section-head reveal">
+        <p class="section-kicker">SOLO LO MEJOR</p>
+        <h2 class="section-title">EQUIPO &amp; <em>MARCAS</em></h2>
+      </div>
+      <div class="gear-grid" id="gearGrid"></div>
+      <div class="brands-strip reveal" id="brandsStrip"></div>
+    </div>
   </section>
 
   <!-- reseñas -->

@@ -33,6 +33,7 @@
       <button class="side-btn" data-tab="bookings">✦ RESERVAS <span class="badge" id="bookingsBadge" hidden>0</span></button>
       <button class="side-btn" data-tab="gallery">▦ GALERÍA</button>
       <button class="side-btn" data-tab="artists">✎ ARTISTAS</button>
+      <button class="side-btn" data-tab="gear">⚒ EQUIPO</button>
       <button class="side-btn" data-tab="reviews">★ RESEÑAS</button>
       <button class="side-btn" data-tab="settings">⚙ AJUSTES</button>
       <div class="sidebar-foot">
@@ -98,6 +99,26 @@
           </div>
         </form>
         <div class="data-list" id="artistsList"></div>
+      </section>
+
+      <!-- EQUIPO -->
+      <section class="tab-panel" id="tab-gear">
+        <h2 class="panel-title">EQUIPO &amp; MARCAS</h2>
+        <p class="panel-sub">Máquinas, tintas y material que aparece en la sección "Equipo &amp; Marcas" de la web pública.</p>
+        <form class="editor" id="gearEditor">
+          <h3 id="gearEditorTitle">AÑADIR EQUIPO</h3>
+          <div class="editor-grid">
+            <div class="field"><label>CATEGORÍA *</label><input name="category" required placeholder="Ej. Máquinas, Tintas…"></div>
+            <div class="field"><label>MARCA *</label><input name="brand" required placeholder="Ej. Cheyenne"></div>
+            <div class="field"><label>NOMBRE / MODELO</label><input name="name" placeholder="Ej. Hawk Pen"></div>
+          </div>
+          <div class="field"><label>DESCRIPCIÓN</label><textarea name="desc" placeholder="Por qué lo usamos…"></textarea></div>
+          <div style="display:flex; gap:0.7rem; flex-wrap:wrap">
+            <button class="btn" type="submit" id="gearSubmit">AÑADIR</button>
+            <button class="btn btn-ghost" type="button" id="gearCancel" hidden>CANCELAR</button>
+          </div>
+        </form>
+        <div class="data-list" id="gearList"></div>
       </section>
 
       <!-- RESEÑAS -->

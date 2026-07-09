@@ -276,12 +276,34 @@ body::after {
 .hero-bg {
   position: absolute;
   inset: -10%;
-  z-index: -2;
+  z-index: -3;
   background:
     radial-gradient(ellipse 70% 55% at 50% 118%, rgba(47, 125, 91, 0.22), transparent 65%),
     radial-gradient(ellipse 45% 40% at 82% 8%, rgba(217, 35, 50, 0.16), transparent 70%),
     radial-gradient(ellipse 40% 35% at 12% 18%, rgba(242, 193, 78, 0.08), transparent 70%),
     var(--black);
+}
+
+/* foto real de sesión detrás del hero, en B/N con overlay oscuro (ref. Walhalla/roxxe) */
+.hero-photo {
+  position: absolute;
+  inset: -6%;
+  z-index: -2;
+  background: url('../img/studio/hero-bg.jpg') center / cover no-repeat;
+  filter: grayscale(1) contrast(1.05) brightness(0.5);
+  opacity: 0.42;
+  animation: hero-photo-in 2.2s var(--ease-out) both;
+}
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(6, 6, 6, 0.55), rgba(6, 6, 6, 0.35) 45%, var(--black) 96%);
+}
+@keyframes hero-photo-in {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 0.42; transform: none; }
 }
 
 /* siluetas de palmeras flotando en el hero */
@@ -550,18 +572,33 @@ body::after {
   position: relative;
   aspect-ratio: 4 / 5;
   border: 1px solid var(--line);
-  background:
-    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(47, 125, 91, 0.25), transparent 70%),
-    radial-gradient(ellipse 60% 45% at 75% 10%, rgba(217, 35, 50, 0.2), transparent 70%),
-    var(--panel);
+  background: var(--panel);
   display: grid;
   place-items: center;
   overflow: hidden;
 }
-.about-visual svg { width: 62%; opacity: 0.9; filter: drop-shadow(0 0 26px rgba(242, 193, 78, 0.18)); }
+.about-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.4) contrast(1.02) brightness(0.82);
+  transition: filter 0.6s, transform 0.8s var(--ease-out);
+}
+.about-visual:hover img { filter: none; transform: scale(1.04); }
+.about-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(transparent 55%, rgba(6, 6, 6, 0.85));
+  pointer-events: none;
+}
 .about-visual::after {
   content: 'PUERTO VIEJO · LIMÓN · COSTA RICA';
   position: absolute;
+  z-index: 2;
   bottom: 1.1rem;
   left: 0; right: 0;
   text-align: center;
@@ -572,6 +609,7 @@ body::after {
 }
 .about-visual .corner {
   position: absolute;
+  z-index: 2;
   width: 26px; height: 26px;
   border-color: var(--gold);
   border-style: solid;
@@ -853,6 +891,135 @@ body::after {
   transition: background 0.3s, width 0.3s var(--ease-out);
 }
 .reviews-dots button.active { background: var(--gold); width: 42px; }
+
+/* ---------- banda social (ref. Walhalla) ---------- */
+
+.social-band {
+  position: relative;
+  padding: clamp(4.5rem, 10vw, 7.5rem) 1.4rem;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-block: 1px solid var(--line);
+}
+.social-band .band-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../img/studio/sesion-ringlight.jpg') center / cover no-repeat;
+  filter: grayscale(1) brightness(0.42) contrast(1.05);
+  transform: scale(1.06);
+}
+.social-band .band-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(6, 6, 6, 0.72), rgba(6, 6, 6, 0.55));
+}
+.social-band h2 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.6rem;
+}
+.social-band p { color: var(--muted); max-width: 460px; margin: 0 auto 2.4rem; }
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.9rem, 3vw, 1.6rem);
+  flex-wrap: wrap;
+}
+.social-icons a {
+  width: 74px; height: 74px;
+  border-radius: 50%;
+  background: rgba(236, 229, 216, 0.94);
+  color: #111;
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ease-elastic), background 0.35s, color 0.35s, box-shadow 0.35s;
+}
+.social-icons a svg { width: 30px; height: 30px; fill: currentColor; }
+.social-icons a span {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.social-icons a:hover {
+  transform: translateY(-8px) scale(1.08);
+  background: var(--red);
+  color: var(--bone);
+  box-shadow: 0 16px 40px rgba(217, 35, 50, 0.4);
+}
+@media (max-width: 560px) { .social-icons a { width: 60px; height: 60px; } .social-icons a svg { width: 24px; height: 24px; } }
+
+/* ---------- equipo & marcas (ref. roxxe) ---------- */
+
+.gear-band { background: var(--ink); border-block: 1px solid var(--line); }
+
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.1rem;
+}
+.gear-card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 1.7rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s var(--ease-out), border-color 0.45s, background 0.45s;
+}
+.gear-card::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 2px; width: 100%;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.gear-card:hover { transform: translateY(-6px); border-color: rgba(236, 229, 216, 0.25); background: var(--panel-2); }
+.gear-card:hover::after { transform: scaleX(1); }
+.gear-cat {
+  font-family: var(--font-head);
+  font-size: 0.74rem;
+  letter-spacing: 0.26em;
+  color: var(--red);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.9rem;
+}
+.gear-brand {
+  font-family: var(--font-black);
+  font-size: 1.5rem;
+  color: var(--gold);
+  line-height: 1.1;
+}
+.gear-name { font-family: var(--font-head); letter-spacing: 0.1em; font-size: 1.05rem; color: var(--bone); margin: 0.15rem 0 0.7rem; }
+.gear-card p { color: var(--muted); font-size: 0.92rem; }
+
+.brands-strip {
+  margin-top: 2.6rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.6rem;
+  justify-content: center;
+  align-items: baseline;
+}
+.brands-strip span {
+  font-family: var(--font-black);
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+  color: var(--muted);
+  opacity: 0.75;
+  transition: color 0.35s, opacity 0.35s, transform 0.35s var(--ease-elastic);
+  cursor: default;
+}
+.brands-strip span:hover { color: var(--gold); opacity: 1; transform: translateY(-3px); }
 
 /* ---------- proceso ---------- */
 

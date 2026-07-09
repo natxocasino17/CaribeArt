@@ -8,8 +8,8 @@ estático (GitHub Pages, Netlify, Vercel, Cloudflare Pages…).
 
 | Página | Archivo | Descripción |
 |---|---|---|
-| **Web pública** | `index.html` | Portafolio: hero animado, estilos, galería con filtros y lightbox, artistas, reseñas, FAQ, formulario de reserva, mapa y contacto. |
-| **Administración** | `admin.html` | Panel privado: reservas recibidas, galería, artistas, reseñas y ajustes del estudio. |
+| **Web pública** | `index.html` | Portafolio: hero con foto real, estilos, galería con fotos reales (filtros + lightbox), artistas, banda social, equipo & marcas, reseñas, FAQ, formulario de reserva, mapa y contacto. |
+| **Administración** | `admin.html` | Panel privado: reservas recibidas, galería, artistas, equipo & marcas, reseñas y ajustes del estudio. |
 
 ## Acceso al panel de admin
 
@@ -52,4 +52,6 @@ css/admin.css     # estilos del panel
 js/data.js        # datos semilla + acceso a localStorage + arte flash SVG
 js/main.js        # render y animaciones de la web pública
 js/admin.js       # lógica del panel de administración
+img/gallery/      # fotos reales de tatuajes (recortadas del Instagram del estudio)
+img/studio/       # fotos de ambiente: fachada, sesiones, fondo del hero
 ```

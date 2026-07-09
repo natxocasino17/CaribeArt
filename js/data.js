@@ -7,7 +7,7 @@
    ============================================================ */
 
 const CI_DB_KEY = 'caribeink_db';
-const CI_DB_VERSION = 1;
+const CI_DB_VERSION = 2;
 
 const SEED_DB = {
   version: CI_DB_VERSION,
@@ -45,18 +45,39 @@ const SEED_DB = {
   ],
 
   gallery: [
-    { id: 'g1',  title: 'Tucán del Caribe',   style: 'color',      motif: 'toucan',    img: '' },
-    { id: 'g2',  title: 'Hibisco fine line',  style: 'fineline',   motif: 'hibiscus',  img: '' },
-    { id: 'g3',  title: 'Rana de ojos rojos', style: 'color',      motif: 'frog',      img: '' },
-    { id: 'g4',  title: 'Palmera Pura Vida',  style: 'blackwork',  motif: 'palm',      img: '' },
-    { id: 'g5',  title: 'Tortuga carey',      style: 'fineline',   motif: 'turtle',    img: '' },
-    { id: 'g6',  title: 'Pura Vida script',   style: 'lettering',  motif: 'lettering', img: '' },
-    { id: 'g7',  title: 'Perezoso relax',     style: 'blackwork',  motif: 'sloth',     img: '' },
-    { id: 'g8',  title: 'Helecho de selva',   style: 'fineline',   motif: 'fern',      img: '' },
-    { id: 'g9',  title: 'Ola del Salsa Brava',style: 'tradicional',motif: 'wave',      img: '' },
-    { id: 'g10', title: 'Huella de jaguar',   style: 'blackwork',  motif: 'paw',       img: '' },
-    { id: 'g11', title: 'Sol de Cocles',      style: 'tradicional',motif: 'sun',       img: '' },
-    { id: 'g12', title: 'Libélula roja',      style: 'fineline',   motif: 'dragonfly', img: '' }
+    { id: 'g1',  title: 'Tucán del Caribe',      style: 'color',      motif: 'toucan',    img: 'img/gallery/tucan-color.jpg' },
+    { id: 'g2',  title: 'Hibisco fine line',     style: 'fineline',   motif: 'hibiscus',  img: 'img/gallery/hibisco-fineline.jpg' },
+    { id: 'g3',  title: 'Lobo old school',       style: 'tradicional',motif: 'paw',       img: 'img/gallery/lobo-tradicional.jpg' },
+    { id: 'g4',  title: 'Rana de ojos rojos',    style: 'color',      motif: 'frog',      img: 'img/gallery/rana-color.jpg' },
+    { id: 'g5',  title: 'Tucán Pura Vida',       style: 'fineline',   motif: 'toucan',    img: 'img/gallery/tucan-puravida.jpg' },
+    { id: 'g6',  title: 'Helecho de selva',      style: 'fineline',   motif: 'fern',      img: 'img/gallery/helecho-fineline.jpg' },
+    { id: 'g7',  title: 'Palmera Pura Vida',     style: 'blackwork',  motif: 'palm',      img: 'img/gallery/palmera-espalda.jpg' },
+    { id: 'g8',  title: 'Tortuga carey',         style: 'fineline',   motif: 'turtle',    img: 'img/gallery/tortuga-mini.jpg' },
+    { id: 'g9',  title: 'Máscara oni',           style: 'blackwork',  motif: 'paw',       img: 'img/gallery/oni-blackwork.jpg' },
+    { id: 'g10', title: 'Palmera acuarela',      style: 'color',      motif: 'palm',      img: 'img/gallery/palmera-acuarela.jpg' },
+    { id: 'g11', title: 'Flor botánica',         style: 'fineline',   motif: 'hibiscus',  img: 'img/gallery/flor-fineline.jpg' },
+    { id: 'g12', title: 'Araña de oro',          style: 'color',      motif: 'dragonfly', img: 'img/gallery/arana-color.jpg' },
+    { id: 'g13', title: 'Perezoso Pura Vida',    style: 'blackwork',  motif: 'sloth',     img: 'img/gallery/perezoso-puravida.jpg' },
+    { id: 'g14', title: 'Gecko Pura Vida',       style: 'fineline',   motif: 'turtle',    img: 'img/gallery/gecko-fineline.jpg' },
+    { id: 'g15', title: 'Fénix en llamas',       style: 'color',      motif: 'sun',       img: 'img/gallery/fenix-color.jpg' },
+    { id: 'g16', title: 'Tucán geométrico',      style: 'fineline',   motif: 'toucan',    img: 'img/gallery/tucan-rombo.jpg' },
+    { id: 'g17', title: 'Kanji con acuarela',    style: 'lettering',  motif: 'lettering', img: 'img/gallery/kanji-lettering.jpg' },
+    { id: 'g18', title: 'Tortuga blackwork',     style: 'blackwork',  motif: 'turtle',    img: 'img/gallery/tortuga-blackwork.jpg' },
+    { id: 'g19', title: 'Jaguar tribal',         style: 'blackwork',  motif: 'paw',       img: 'img/gallery/jaguar-blackwork.jpg' },
+    { id: 'g20', title: 'Pura Vida shaka',       style: 'lettering',  motif: 'lettering', img: 'img/gallery/puravida-lettering.jpg' },
+    { id: 'g21', title: 'Hibisco Jeong',         style: 'fineline',   motif: 'hibiscus',  img: 'img/gallery/hibisco-acuarela.jpg' },
+    { id: 'g22', title: 'Libélula roja',         style: 'fineline',   motif: 'dragonfly', img: 'img/gallery/libelula-roja.jpg' }
+  ],
+
+  gear: [
+    { id: 'q1', category: 'Máquinas', brand: 'FK Irons',      name: 'Spektra Flux',        desc: 'Rotativa inalámbrica de precisión para líneas finas y relleno suave.' },
+    { id: 'q2', category: 'Máquinas', brand: 'Cheyenne',      name: 'Hawk Pen',            desc: 'La pen alemana de referencia: silenciosa, estable y precisa.' },
+    { id: 'q3', category: 'Tintas',   brand: 'Dynamic Ink',   name: 'Triple Black',        desc: 'Negro sólido vegano que cicatriza limpio incluso en clima húmedo.' },
+    { id: 'q4', category: 'Tintas',   brand: 'Eternal Ink',   name: 'Serie de color',      desc: 'Colores vivos veganos certificados: el estándar para el color caribeño.' },
+    { id: 'q5', category: 'Agujas',   brand: 'Kwadron',       name: 'Cartuchos estériles', desc: 'Un solo uso, sellados y abiertos siempre delante de ti.' },
+    { id: 'q6', category: 'Higiene',  brand: 'Dermalize Pro', name: 'Film protector',      desc: 'Segunda piel transpirable para las primeras horas de cicatrización.' },
+    { id: 'q7', category: 'Cuidado',  brand: 'Hustle Butter', name: 'Crema de cuidado',    desc: 'Vegana y sin petróleo: la que recomendamos para el calor del Caribe.' },
+    { id: 'q8', category: 'Estación', brand: 'Nitrile Pro',   name: 'Material desechable', desc: 'Guantes de nitrilo, fundas y campos de un solo uso en cada sesión.' }
   ],
 
   styles: [
@@ -126,6 +147,14 @@ function ciLoadDB() {
     // rellena claves nuevas que no existieran en versiones antiguas
     for (const k of Object.keys(SEED_DB)) {
       if (db[k] === undefined) db[k] = structuredClone(SEED_DB[k]);
+    }
+    // migración: al subir de versión refrescamos el contenido que trae la web
+    // (galería y equipo), conservando reservas, ajustes y el resto de ediciones
+    if ((db.version || 1) < CI_DB_VERSION) {
+      db.gallery = structuredClone(SEED_DB.gallery);
+      db.gear = structuredClone(SEED_DB.gear);
+      db.version = CI_DB_VERSION;
+      localStorage.setItem(CI_DB_KEY, JSON.stringify(db));
     }
     return db;
   } catch (e) {
